@@ -1,0 +1,15 @@
+# Production native constant-time cryptographic backends (recommended for production)
+# Note: liboqs-python requires the C liboqs library (e.g., `brew install liboqs` on macOS)
+cryptography>=43.0.0
+liboqs-python>=0.10.0
+
+# Optional FastAPI microservice wrapper
+fastapi>=0.115.0
+uvicorn[standard]>=0.30.0
+pydantic>=2.8.0
+
+# Optional PKCS#11 v3.2 Hardware Security Module (HSM) adapter
+python-pkcs11>=0.7.0
+
+# Development & testing
+pytest>=8.0.0
