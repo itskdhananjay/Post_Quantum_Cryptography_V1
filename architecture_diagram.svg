@@ -1,0 +1,136 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 780" width="1200" height="780" font-family="system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#334155"/>
+    </marker>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#1d4ed8"/>
+    </marker>
+    <marker id="arrow-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#b91c1c"/>
+    </marker>
+    <filter id="shadow" x="-2%" y="-2%" width="104%" height="104%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#0f172a" flood-opacity="0.08"/>
+    </filter>
+  </defs>
+
+  <!-- Background -->
+  <rect width="1200" height="780" fill="#f8fafc"/>
+
+  <!-- Title -->
+  <text x="600" y="42" text-anchor="middle" font-size="24" font-weight="700" fill="#0f172a">PQC Banking Vault — System Architecture</text>
+  <text x="600" y="66" text-anchor="middle" font-size="14" fill="#475569">Hybrid Post-Quantum Cryptography (NIST FIPS 203 / 204 / 205) + PKCS#11 HSM + FastAPI Microservice</text>
+
+  <!-- Layer 1: Core Banking Clients -->
+  <rect x="40" y="92" width="1120" height="105" rx="12" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.5" filter="url(#shadow)"/>
+  <text x="64" y="118" font-size="13" font-weight="700" fill="#1e40af" letter-spacing="0.5">1. CORE BANKING CLIENTS (INTERNAL BANK NETWORK)</text>
+
+  <rect x="64" y="132" width="240" height="48" rx="8" fill="#ffffff" stroke="#60a5fa" stroke-width="1.5"/>
+  <text x="184" y="153" text-anchor="middle" font-size="13" font-weight="600" fill="#0f172a">RTGS / SWIFT Gateway</text>
+  <text x="184" y="170" text-anchor="middle" font-size="11" fill="#475569">Java / ISO 20022 (pacs.008)</text>
+
+  <rect x="336" y="132" width="240" height="48" rx="8" fill="#ffffff" stroke="#60a5fa" stroke-width="1.5"/>
+  <text x="456" y="153" text-anchor="middle" font-size="13" font-weight="600" fill="#0f172a">Core Ledger / Settlement</text>
+  <text x="456" y="170" text-anchor="middle" font-size="11" fill="#475569">C++ / COBOL / Go</text>
+
+  <rect x="608" y="132" width="240" height="48" rx="8" fill="#ffffff" stroke="#60a5fa" stroke-width="1.5"/>
+  <text x="728" y="153" text-anchor="middle" font-size="13" font-weight="600" fill="#0f172a">Treasury &amp; Liquidity API</text>
+  <text x="728" y="170" text-anchor="middle" font-size="11" fill="#475569">Python / REST / gRPC</text>
+
+  <rect x="880" y="132" width="256" height="48" rx="8" fill="#ffffff" stroke="#60a5fa" stroke-width="1.5"/>
+  <text x="1008" y="153" text-anchor="middle" font-size="13" font-weight="600" fill="#0f172a">SIEM / Compliance Monitor</text>
+  <text x="1008" y="170" text-anchor="middle" font-size="11" fill="#475569">Splunk / QRadar (GET /v1/audit)</text>
+
+  <!-- Arrows Layer 1 -> Layer 2 -->
+  <line x1="300" y1="197" x2="300" y2="238" stroke="#1d4ed8" stroke-width="2" marker-end="url(#arrow-blue)"/>
+  <line x1="600" y1="197" x2="600" y2="238" stroke="#1d4ed8" stroke-width="2" marker-end="url(#arrow-blue)"/>
+  <line x1="960" y1="197" x2="960" y2="238" stroke="#1d4ed8" stroke-width="2" marker-end="url(#arrow-blue)"/>
+  <rect x="440" y="206" width="320" height="22" rx="4" fill="#dbeafe" stroke="#93c5fd"/>
+  <text x="600" y="221" text-anchor="middle" font-size="11" font-weight="600" fill="#1e3a8a">Internal mTLS + Constant-Time Bearer Auth</text>
+
+  <!-- Layer 2: FastAPI Microservice -->
+  <rect x="40" y="242" width="1120" height="122" rx="12" fill="#f0fdf4" stroke="#86efac" stroke-width="1.5" filter="url(#shadow)"/>
+  <text x="64" y="268" font-size="13" font-weight="700" fill="#166534" letter-spacing="0.5">2. FASTAPI MICROSERVICE WRAPPER (pqc_banking.service)</text>
+
+  <rect x="64" y="282" width="250" height="64" rx="8" fill="#ffffff" stroke="#4ade80" stroke-width="1.5"/>
+  <text x="189" y="303" text-anchor="middle" font-size="13" font-weight="600" fill="#0f172a">Security Middleware</text>
+  <text x="189" y="320" text-anchor="middle" font-size="11" fill="#475569">413 Size Cap (2 MiB) • 429 Rate Limit</text>
+  <text x="189" y="335" text-anchor="middle" font-size="11" fill="#475569">HSTS, CSP, nosniff, DENY Headers</text>
+
+  <rect x="336" y="282" width="260" height="64" rx="8" fill="#ffffff" stroke="#4ade80" stroke-width="1.5"/>
+  <text x="466" y="303" text-anchor="middle" font-size="13" font-weight="600" fill="#0f172a">Auth &amp; Tenant Guard</text>
+  <text x="466" y="320" text-anchor="middle" font-size="11" fill="#475569">hmac.compare_digest Bearer Check</text>
+  <text x="466" y="335" text-anchor="middle" font-size="11" fill="#475569">Tenant Isolation + Zero-Leak Errors</text>
+
+  <rect x="618" y="282" width="518" height="64" rx="8" fill="#ffffff" stroke="#4ade80" stroke-width="1.5"/>
+  <text x="877" y="303" text-anchor="middle" font-size="13" font-weight="600" fill="#0f172a">REST Endpoints (/health, /v1/*)</text>
+  <text x="877" y="321" text-anchor="middle" font-size="11" fill="#334155">POST /v1/identities  •  POST /v1/identities/revoke  •  GET /v1/audit</text>
+  <text x="877" y="337" text-anchor="middle" font-size="11" font-weight="600" fill="#15803d">POST /v1/seal (Encrypt-then-Sign)   |   POST /v1/open (Verify-then-Decapsulate)</text>
+
+  <!-- Arrows Layer 2 -> Layer 3 -->
+  <line x1="600" y1="364" x2="600" y2="396" stroke="#334155" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <!-- Layer 3: Core PQC Vault Engine -->
+  <rect x="40" y="400" width="1120" height="150" rx="12" fill="#faf5ff" stroke="#d8b4fe" stroke-width="1.5" filter="url(#shadow)"/>
+  <text x="64" y="426" font-size="13" font-weight="700" fill="#6b21a8" letter-spacing="0.5">3. HYBRID PQC VAULT ENGINE (pqc_banking.vault, kdf, envelope)</text>
+
+  <rect x="64" y="440" width="250" height="90" rx="8" fill="#ffffff" stroke="#c084fc" stroke-width="1.5"/>
+  <text x="189" y="462" text-anchor="middle" font-size="13" font-weight="600" fill="#0f172a">Crypto-Agile Policy</text>
+  <text x="189" y="481" text-anchor="middle" font-size="11" fill="#475569">• STANDARD_NIST_L3</text>
+  <text x="189" y="498" text-anchor="middle" font-size="11" font-weight="600" fill="#6b21a8">• BANKING_HIGH_NIST_L5</text>
+  <text x="189" y="515" text-anchor="middle" font-size="11" fill="#475569">• STATELESS_ARCHIVE (SLH-DSA)</text>
+
+  <rect x="334" y="440" width="265" height="90" rx="8" fill="#ffffff" stroke="#c084fc" stroke-width="1.5"/>
+  <text x="466" y="462" text-anchor="middle" font-size="13" font-weight="600" fill="#0f172a">Hybrid Key Combiner</text>
+  <text x="466" y="481" text-anchor="middle" font-size="11" fill="#475569">SHA3-512 Transcript Hash</text>
+  <text x="466" y="498" text-anchor="middle" font-size="11" fill="#475569">+ HKDF-SHA512 (SP 800-56C)</text>
+  <text x="466" y="515" text-anchor="middle" font-size="11" fill="#475569">→ K_AEAD1, K_AEAD2, K_Commit</text>
+
+  <rect x="619" y="440" width="265" height="90" rx="8" fill="#ffffff" stroke="#c084fc" stroke-width="1.5"/>
+  <text x="751" y="462" text-anchor="middle" font-size="13" font-weight="600" fill="#0f172a">Dual-AEAD Cascade</text>
+  <text x="751" y="481" text-anchor="middle" font-size="11" fill="#475569">Layer 1: AES-256-GCM</text>
+  <text x="751" y="498" text-anchor="middle" font-size="11" fill="#475569">Layer 2: ChaCha20-Poly1305</text>
+  <text x="751" y="515" text-anchor="middle" font-size="11" fill="#475569">+ HMAC-SHA3-256 Commitment</text>
+
+  <rect x="904" y="440" width="232" height="90" rx="8" fill="#ffffff" stroke="#c084fc" stroke-width="1.5"/>
+  <text x="1020" y="462" text-anchor="middle" font-size="13" font-weight="600" fill="#0f172a">Envelope &amp; Replay Guard</text>
+  <text x="1020" y="481" text-anchor="middle" font-size="11" fill="#475569">Canonical JSON AAD (Depth ≤ 4)</text>
+  <text x="1020" y="498" text-anchor="middle" font-size="11" fill="#475569">UTC Skew (±300s) + MsgID Cache</text>
+  <text x="1020" y="515" text-anchor="middle" font-size="11" fill="#475569">zeroize() Secret Buffers</text>
+
+  <!-- Arrows Layer 3 -> Layer 4 (Split Left & Right) -->
+  <line x1="330" y1="550" x2="330" y2="592" stroke="#334155" stroke-width="2" marker-end="url(#arrow)"/>
+  <line x1="870" y1="550" x2="870" y2="592" stroke="#b91c1c" stroke-width="2" marker-end="url(#arrow-red)"/>
+
+  <!-- Layer 4 Left: Crypto Backends -->
+  <rect x="40" y="596" width="540" height="150" rx="12" fill="#fffbeb" stroke="#fcd34d" stroke-width="1.5" filter="url(#shadow)"/>
+  <text x="64" y="622" font-size="13" font-weight="700" fill="#92400e" letter-spacing="0.5">4A. CRYPTOGRAPHIC BACKENDS (pqc_banking.backends)</text>
+
+  <rect x="64" y="636" width="236" height="90" rx="8" fill="#ffffff" stroke="#fbbf24" stroke-width="1.5"/>
+  <text x="182" y="658" text-anchor="middle" font-size="13" font-weight="600" fill="#0f172a">Native Constant-Time</text>
+  <text x="182" y="677" text-anchor="middle" font-size="11" fill="#475569">liboqs-python (C): ML-KEM,</text>
+  <text x="182" y="693" text-anchor="middle" font-size="11" fill="#475569">ML-DSA, SLH-DSA</text>
+  <text x="182" y="710" text-anchor="middle" font-size="11" fill="#475569">OpenSSL / Rust: X25519, Ed25519</text>
+
+  <rect x="320" y="636" width="236" height="90" rx="8" fill="#ffffff" stroke="#fbbf24" stroke-width="1.5"/>
+  <text x="438" y="658" text-anchor="middle" font-size="13" font-weight="600" fill="#0f172a">Pure-Python Fallback</text>
+  <text x="438" y="677" text-anchor="middle" font-size="11" fill="#475569">Spec-faithful FIPS 203 ML-KEM</text>
+  <text x="438" y="693" text-anchor="middle" font-size="11" fill="#475569">RFC 7748 / 8032 / 8439</text>
+  <text x="438" y="710" text-anchor="middle" font-size="11" fill="#b45309">(Blocked if require_native=True)</text>
+
+  <!-- Layer 4 Right: PKCS#11 HSM Boundary -->
+  <rect x="620" y="596" width="540" height="150" rx="12" fill="#fef2f2" stroke="#fca5a5" stroke-width="2" stroke-dasharray="6,3" filter="url(#shadow)"/>
+  <text x="644" y="622" font-size="13" font-weight="700" fill="#991b1b" letter-spacing="0.5">4B. HARDWARE SECURITY MODULE BOUNDARY (pqc_banking.hsm)</text>
+
+  <rect x="644" y="636" width="236" height="90" rx="8" fill="#ffffff" stroke="#f87171" stroke-width="1.5"/>
+  <text x="762" y="658" text-anchor="middle" font-size="13" font-weight="600" fill="#0f172a">PKCS#11 v3.2 Adapter</text>
+  <text x="762" y="677" text-anchor="middle" font-size="11" fill="#475569">CKA_SENSITIVE = True</text>
+  <text x="762" y="693" text-anchor="middle" font-size="11" fill="#475569">CKA_EXTRACTABLE = False</text>
+  <text x="762" y="710" text-anchor="middle" font-size="11" fill="#991b1b">Zero Private Keys in RAM</text>
+
+  <rect x="900" y="636" width="236" height="90" rx="8" fill="#ffffff" stroke="#f87171" stroke-width="1.5"/>
+  <text x="1018" y="658" text-anchor="middle" font-size="13" font-weight="600" fill="#0f172a">FIPS 140-3 HSM / SoftHSM</text>
+  <text x="1018" y="677" text-anchor="middle" font-size="11" fill="#475569">Inside-HSM Sign &amp; Decapsulate</text>
+  <text x="1018" y="693" text-anchor="middle" font-size="11" fill="#475569">Opaque Handle IDs Only</text>
+  <text x="1018" y="710" text-anchor="middle" font-size="11" fill="#475569">Immutable Audit Trail</text>
+</svg>

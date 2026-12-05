@@ -1,0 +1,156 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1240 860" width="1240" height="860" font-family="system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#334155"/>
+    </marker>
+    <marker id="arrow-green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#15803d"/>
+    </marker>
+    <marker id="arrow-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#b91c1c"/>
+    </marker>
+    <filter id="shadow" x="-2%" y="-2%" width="104%" height="104%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#0f172a" flood-opacity="0.08"/>
+    </filter>
+  </defs>
+
+  <rect width="1240" height="860" fill="#f8fafc"/>
+
+  <!-- Title -->
+  <text x="620" y="40" text-anchor="middle" font-size="24" font-weight="700" fill="#0f172a">End-to-End Hybrid PQC Data Flow Process</text>
+  <text x="620" y="64" text-anchor="middle" font-size="14" fill="#475569">Encrypt-then-Sign (Sender) → Authenticated Wire Transport → Verify-then-Decapsulate (Receiver)</text>
+
+  <!-- Left Column Header: Sender -->
+  <rect x="35" y="88" width="540" height="38" rx="8" fill="#1e3a8a"/>
+  <text x="305" y="112" text-anchor="middle" font-size="14" font-weight="700" fill="#ffffff">SENDER — ORIGINATING BANK (SEAL / ENCRYPT-THEN-SIGN)</text>
+
+  <!-- Right Column Header: Receiver -->
+  <rect x="665" y="88" width="540" height="38" rx="8" fill="#14532d"/>
+  <text x="935" y="112" text-anchor="middle" font-size="14" font-weight="700" fill="#ffffff">RECEIVER — RECEIVING BANK (OPEN / VERIFY-THEN-DECAPSULATE)</text>
+
+  <!-- SENDER STEPS -->
+  <!-- S1 -->
+  <rect x="35" y="144" width="540" height="78" rx="10" fill="#ffffff" stroke="#93c5fd" stroke-width="1.5" filter="url(#shadow)"/>
+  <circle cx="65" cy="183" r="16" fill="#2563eb"/>
+  <text x="65" y="188" text-anchor="middle" font-size="13" font-weight="700" fill="#ffffff">1</text>
+  <text x="95" y="168" font-size="13" font-weight="700" fill="#0f172a">Fetch Receiver Public Bundle &amp; Validate Policy</text>
+  <text x="95" y="187" font-size="11.5" fill="#475569">• Obtain Receiver's X25519 PK (32 B) + ML-KEM-1024 PK (1,568 B)</text>
+  <text x="95" y="205" font-size="11.5" fill="#475569">• Check expiry timestamps, suite match, and plaintext size (&lt;= 10 MiB)</text>
+
+  <line x1="305" y1="222" x2="305" y2="246" stroke="#334155" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <!-- S2 -->
+  <rect x="35" y="250" width="540" height="86" rx="10" fill="#ffffff" stroke="#93c5fd" stroke-width="1.5" filter="url(#shadow)"/>
+  <circle cx="65" cy="293" r="16" fill="#2563eb"/>
+  <text x="65" y="298" text-anchor="middle" font-size="13" font-weight="700" fill="#ffffff">2</text>
+  <text x="95" y="274" font-size="13" font-weight="700" fill="#0f172a">Hybrid Key Encapsulation (CSPRNG Entropy)</text>
+  <text x="95" y="293" font-size="11.5" fill="#475569">• Classical: Ephemeral X25519 ECDH → (ct_classical: 32 B, ss_classical: 32 B)</text>
+  <text x="95" y="311" font-size="11.5" fill="#475569">• Post-Quantum: ML-KEM-1024.encapsulate(pk) → (ct_pqc: 1,568 B, ss_pqc: 32 B)</text>
+  <text x="95" y="328" font-size="11" fill="#1d4ed8">• Generate 128-bit message_id + fresh 96-bit AEAD nonces via secrets.token_bytes</text>
+
+  <line x1="305" y1="336" x2="305" y2="360" stroke="#334155" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <!-- S3 -->
+  <rect x="35" y="364" width="540" height="88" rx="10" fill="#ffffff" stroke="#c084fc" stroke-width="1.5" filter="url(#shadow)"/>
+  <circle cx="65" cy="408" r="16" fill="#7c3aed"/>
+  <text x="65" y="413" text-anchor="middle" font-size="13" font-weight="700" fill="#ffffff">3</text>
+  <text x="95" y="388" font-size="13" font-weight="700" fill="#0f172a">Domain-Separated Hybrid Key Combiner (HKDF-SHA512)</text>
+  <text x="95" y="407" font-size="11.5" fill="#475569">• Salt = SHA3-512(version || suite_id || ct_c || ct_p || pk_c || pk_p || header_AAD)</text>
+  <text x="95" y="425" font-size="11.5" fill="#475569">• IKM = ss_classical || ss_pqc  (prevents downgrade &amp; key-substitution attacks)</text>
+  <text x="95" y="442" font-size="11" font-weight="600" fill="#6b21a8">• Output: K_AEAD1 (32 B), K_AEAD2 (32 B), K_Commit (32 B)</text>
+
+  <line x1="305" y1="452" x2="305" y2="476" stroke="#334155" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <!-- S4 -->
+  <rect x="35" y="480" width="540" height="88" rx="10" fill="#ffffff" stroke="#c084fc" stroke-width="1.5" filter="url(#shadow)"/>
+  <circle cx="65" cy="524" r="16" fill="#7c3aed"/>
+  <text x="65" y="529" text-anchor="middle" font-size="13" font-weight="700" fill="#ffffff">4</text>
+  <text x="95" y="504" font-size="13" font-weight="700" fill="#0f172a">Dual-AEAD Cascade Encryption &amp; Key Commitment</text>
+  <text x="95" y="523" font-size="11.5" fill="#475569">• Inner Layer: AES-256-GCM(K_AEAD1, nonce_1, plaintext, aad=header_AAD)</text>
+  <text x="95" y="541" font-size="11.5" fill="#475569">• Outer Layer: ChaCha20-Poly1305(K_AEAD2, nonce_2, inner_ct, aad+nonce_1)</text>
+  <text x="95" y="558" font-size="11" fill="#6b21a8">• Tag: HMAC-SHA3-256(K_Commit, header_AAD || ciphertext) → zeroize() buffers</text>
+
+  <line x1="305" y1="568" x2="305" y2="592" stroke="#b91c1c" stroke-width="2" marker-end="url(#arrow-red)"/>
+
+  <!-- S5 -->
+  <rect x="35" y="596" width="540" height="88" rx="10" fill="#fef2f2" stroke="#f87171" stroke-width="1.5" filter="url(#shadow)"/>
+  <circle cx="65" cy="640" r="16" fill="#dc2626"/>
+  <text x="65" y="645" text-anchor="middle" font-size="13" font-weight="700" fill="#ffffff">5</text>
+  <text x="95" y="620" font-size="13" font-weight="700" fill="#991b1b">Dual Hybrid Signing Inside HSM (Encrypt-then-Sign)</text>
+  <text x="95" y="639" font-size="11.5" fill="#475569">• Canonical Transcript = (header_AAD, ct_c, ct_p, nonces, ciphertext, commit)</text>
+  <text x="95" y="657" font-size="11.5" fill="#475569">• HSM signs transcript with BOTH Ed25519 (64 B) AND ML-DSA-87 (4,627 B)</text>
+  <text x="95" y="674" font-size="11" font-weight="600" fill="#991b1b">• Private signing keys NEVER leave the FIPS 140-3 HSM boundary</text>
+
+  <!-- CENTER TRANSPORT ENVELOPE -->
+  <rect x="35" y="726" width="1170" height="106" rx="12" fill="#0f172a" filter="url(#shadow)"/>
+  <text x="620" y="753" text-anchor="middle" font-size="14" font-weight="700" fill="#f8fafc">WIRE TRANSPORT — PQCEnvelope JSON (~6.7 KB to 12 KB)</text>
+  <text x="620" y="778" text-anchor="middle" font-size="12" fill="#93c5fd">Header AAD: { version, suite_id, message_id, timestamp_utc, sender_key_id, recipient_key_id, transaction_meta }</text>
+  <text x="620" y="798" text-anchor="middle" font-size="12" fill="#c4b5fd">Crypto Payload: { ct_classical (32 B), ct_pqc (1,568 B), nonce_1, nonce_2, ciphertext, key_commitment (32 B) }</text>
+  <text x="620" y="818" text-anchor="middle" font-size="12" fill="#fca5a5">Hybrid Signatures: { sig_classical (Ed25519: 64 B), sig_pqc (ML-DSA-87 / SLH-DSA) }</text>
+
+  <!-- Arrow Sender S5 -> Wire -->
+  <line x1="305" y1="684" x2="305" y2="722" stroke="#334155" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <!-- Arrow Wire -> Receiver R1 (up the right side) -->
+  <path d="M 935 726 L 935 690" stroke="#15803d" stroke-width="2" marker-end="url(#arrow-green)"/>
+
+  <!-- RECEIVER STEPS (Bottom-to-Top or Top-to-Bottom? Top-to-Bottom is easier to read; let's route Wire -> R1 cleanly) -->
+  <!-- Wait: Let's route Wire -> R1 on the middle-right gutter (x=615) so Receiver reads Top-to-Bottom (1 -> 5) cleanly! -->
+  <rect x="890" y="690" width="90" height="34" fill="#f8fafc"/>
+  <path d="M 620 726 L 620 183 L 661 183" fill="none" stroke="#15803d" stroke-width="2.5" marker-end="url(#arrow-green)"/>
+  <rect x="578" y="425" width="84" height="44" rx="6" fill="#dcfce7" stroke="#4ade80"/>
+  <text x="620" y="444" text-anchor="middle" font-size="10.5" font-weight="700" fill="#166534">TLS / MQ</text>
+  <text x="620" y="459" text-anchor="middle" font-size="10.5" font-weight="700" fill="#166534">Delivery</text>
+
+  <!-- R1 -->
+  <rect x="665" y="144" width="540" height="78" rx="10" fill="#ffffff" stroke="#86efac" stroke-width="1.5" filter="url(#shadow)"/>
+  <circle cx="695" cy="183" r="16" fill="#16a34a"/>
+  <text x="695" y="188" text-anchor="middle" font-size="13" font-weight="700" fill="#ffffff">1</text>
+  <text x="725" y="168" font-size="13" font-weight="700" fill="#0f172a">Parse Envelope &amp; Validate Suite / Keys</text>
+  <text x="725" y="187" font-size="11.5" fill="#475569">• Enforce JSON max size, depth (&lt;= 4), and protocol version</text>
+  <text x="725" y="205" font-size="11.5" fill="#475569">• Verify sender/recipient suite match &amp; KeyRing status (ACTIVE / GRACE)</text>
+
+  <line x1="935" y1="222" x2="935" y2="246" stroke="#334155" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <!-- R2 -->
+  <rect x="665" y="250" width="540" height="86" rx="10" fill="#fef2f2" stroke="#f87171" stroke-width="1.5" filter="url(#shadow)"/>
+  <circle cx="695" cy="293" r="16" fill="#dc2626"/>
+  <text x="695" y="298" text-anchor="middle" font-size="13" font-weight="700" fill="#ffffff">2</text>
+  <text x="725" y="274" font-size="13" font-weight="700" fill="#991b1b">Verify BOTH Signatures FIRST (Verify-then-Decapsulate)</text>
+  <text x="725" y="293" font-size="11.5" fill="#475569">• Verify sig_classical (Ed25519) AND sig_pqc (ML-DSA-87) over transcript</text>
+  <text x="725" y="311" font-size="11.5" fill="#475569">• Reject immediately on failure BEFORE lattice decapsulation or cache write</text>
+  <text x="725" y="328" font-size="11" font-weight="600" fill="#991b1b">• Prevents chosen-ciphertext oracle abuse &amp; replay-cache poisoning DoS</text>
+
+  <line x1="935" y1="336" x2="935" y2="360" stroke="#334155" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <!-- R3 -->
+  <rect x="665" y="364" width="540" height="88" rx="10" fill="#ffffff" stroke="#86efac" stroke-width="1.5" filter="url(#shadow)"/>
+  <circle cx="695" cy="408" r="16" fill="#16a34a"/>
+  <text x="695" y="413" text-anchor="middle" font-size="13" font-weight="700" fill="#ffffff">3</text>
+  <text x="725" y="388" font-size="13" font-weight="700" fill="#0f172a">Clock Skew &amp; Replay Protection Check</text>
+  <text x="725" y="407" font-size="11.5" fill="#475569">• Reject if |now_utc - timestamp_utc| &gt; 300 seconds (409 Conflict)</text>
+  <text x="725" y="425" font-size="11.5" fill="#475569">• Atomically check &amp; record message_id in ReplayProtectionCache / Redis</text>
+  <text x="725" y="442" font-size="11" fill="#15803d">• Duplicate message_id rejected as ReplayAttackError</text>
+
+  <line x1="935" y1="452" x2="935" y2="476" stroke="#334155" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <!-- R4 -->
+  <rect x="665" y="480" width="540" height="88" rx="10" fill="#fef2f2" stroke="#f87171" stroke-width="1.5" filter="url(#shadow)"/>
+  <circle cx="695" cy="524" r="16" fill="#dc2626"/>
+  <text x="695" y="529" text-anchor="middle" font-size="13" font-weight="700" fill="#ffffff">4</text>
+  <text x="725" y="504" font-size="13" font-weight="700" fill="#991b1b">Hybrid Decapsulation Inside HSM</text>
+  <text x="725" y="523" font-size="11.5" fill="#475569">• HSM runs X25519 ECDH(sk_c, ct_c) → ss_classical</text>
+  <text x="725" y="541" font-size="11.5" fill="#475569">• HSM runs ML-KEM.decapsulate(sk_p, ct_p) → ss_pqc (implicit rejection)</text>
+  <text x="725" y="558" font-size="11" font-weight="600" fill="#991b1b">• Re-derive (K_AEAD1, K_AEAD2, K_Commit) via HKDF-SHA512</text>
+
+  <line x1="935" y1="568" x2="935" y2="592" stroke="#334155" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <!-- R5 -->
+  <rect x="665" y="596" width="540" height="88" rx="10" fill="#ffffff" stroke="#86efac" stroke-width="1.5" filter="url(#shadow)"/>
+  <circle cx="695" cy="640" r="16" fill="#16a34a"/>
+  <text x="695" y="645" text-anchor="middle" font-size="13" font-weight="700" fill="#ffffff">5</text>
+  <text x="725" y="620" font-size="13" font-weight="700" fill="#0f172a">Verify Commitment, Unwrap Dual-AEAD &amp; Zeroize</text>
+  <text x="725" y="639" font-size="11.5" fill="#475569">• Constant-time verify HMAC-SHA3-256 key commitment tag</text>
+  <text x="725" y="657" font-size="11.5" fill="#475569">• Decrypt ChaCha20-Poly1305 → Decrypt AES-256-GCM (verifies header_AAD)</text>
+  <text x="725" y="674" font-size="11" font-weight="600" fill="#15803d">• zeroize() all secret buffers → Return verified ISO 20022 plaintext</text>
+</svg>
